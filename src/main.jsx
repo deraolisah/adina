@@ -1,10 +1,20 @@
-import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
-import './index.css'
-import App from './App.jsx'
+// src/main.jsx
+import React from 'react';
+import ReactDOM from 'react-dom/client';
+import "./styles/index.css";
+// import { RouterProvider } from 'react-router-dom';
+import { BrowserRouter } from 'react-router-dom';
+// import { router } from './routes';
+import RoomProvider from './context/RoomContext';
+import App from './App';
 
-createRoot(document.getElementById('root')).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
-)
+const root = ReactDOM.createRoot(document.getElementById('root'));
+root.render(
+  <React.StrictMode>
+    <BrowserRouter>
+      <RoomProvider>
+        <App />
+      </RoomProvider>
+    </BrowserRouter>
+  </React.StrictMode>
+);
